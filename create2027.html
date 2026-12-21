@@ -354,27 +354,25 @@ body:has(#film-landing:not([hidden])):has(#boot:not([hidden])) footer,body:has(#
 @media(prefers-reduced-motion:reduce){#film-color.live.collapse,#film-color.live.collapse .paper,#film-word[data-style="color"].implode{animation:none!important}}
 
 
-/* Surreal product-shot burst: warm editorial lighting and real cutout sprites. */
+/* Supernova: hot pink and orange cinematic energy burst. */
 #film-progress{width:min(380px,86%);bottom:14%}
 #film-meta{font:650 clamp(14px,2.9vw,18px)/1.35 ui-monospace,monospace;letter-spacing:.1em;color:#e0efff;text-shadow:0 0 14px #a9cffc44;margin-bottom:15px}
 #film-track{height:4px;background:#b0d7ff35}
 @media(max-width:390px){#film-meta{font-size:14px;letter-spacing:.055em}}
-#film-color{background:#5b1741;perspective:850px;perspective-origin:50% 50%}
-#film-color.live{animation:object-spectrum 1.7s cubic-bezier(.18,.75,.2,1) forwards}
-@keyframes object-spectrum{0%{opacity:0;background:#090a13}20%{opacity:1;background:#8a254f}65%{opacity:1;background:#e86a35}100%{opacity:1;background:#d14569}}
-#film-color:before{background:radial-gradient(ellipse at 50% 48%,#ffc763a0 0%,transparent 47%),radial-gradient(ellipse at 8% 85%,#ff711b,transparent 60%),radial-gradient(ellipse at 92% 10%,#ff71b0,transparent 65%)}
-#film-color:after{border-color:#ffe6bdad}
-#film-word[data-style="color"]{color:#fff4dc;text-shadow:2px 3px 0 #b92a4b,0 6px 25px #701831b0;letter-spacing:-.075em}
-#film-color .object{position:absolute;top:50%;left:50%;width:var(--size);aspect-ratio:3/4;background-image:url('create2027-objects.webp');background-repeat:no-repeat;background-size:400% 300%;background-position:var(--sx) var(--sy);transform-origin:center center;opacity:0;will-change:transform,opacity;filter:drop-shadow(0 9px 10px #48152e65)}
-#film-color.live .object{animation:object-launch 1.8s cubic-bezier(.12,.74,.18,1) both;animation-delay:var(--d)}
-@keyframes object-launch{0%{opacity:0;transform:translate(-50%,-50%) translateZ(-480px) rotate(-42deg) scale(.1)}14%{opacity:1}53%{transform:translate(calc(-50% + var(--mx)),calc(-50% + var(--my))) translateZ(250px) rotate(var(--midspin)) scale(1.2)}100%{opacity:1;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) translateZ(var(--z)) rotate(var(--r)) scale(1)}}
-#film-color.live.collapse{animation:object-field-collapse .92s cubic-bezier(.42,0,.75,1) both}
-@keyframes object-field-collapse{0%{opacity:1;background:#d14569}60%{opacity:.95;background:#7e294d}100%{opacity:0;background:#090a13}}
-#film-color.live.collapse .object{animation:object-implode .86s cubic-bezier(.45,.01,.88,.48) both;animation-delay:0s}
-@keyframes object-implode{0%{opacity:1;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) translateZ(var(--z)) rotate(var(--r)) scale(1)}17%{opacity:1;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) translateZ(var(--z)) rotate(var(--r)) scale(1.08)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) translateZ(-500px) rotate(280deg) scale(.015)}}
-@media(prefers-reduced-motion:reduce){#film-color.live .object,#film-color.live.collapse .object{animation:none!important}}
-
-</style><link rel="preload" as="image" href="create2027-objects.webp"></head>
+#film-color{background:#130911}
+#film-color.live{animation:supernova-field 2.48s cubic-bezier(.15,.7,.2,1) forwards}
+@keyframes supernova-field{0%{opacity:0;background:#090912}10%{opacity:1;background:#6a103b}30%{background:#922540}66%{background:#480c31}100%{opacity:1;background:#240b23}}
+#film-color:before{background:radial-gradient(ellipse at center,#f7595c33 0%,transparent 66%),radial-gradient(ellipse at 4% 90%,#ff4e2c30,transparent 61%),radial-gradient(ellipse at 95% 10%,#f63b982b,transparent 65%)}
+#film-color:after,#film-color.live:after{animation:none;opacity:0}
+#film-color canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#film-color.live.collapse{animation:supernova-dark .94s ease-in both}
+@keyframes supernova-dark{0%{opacity:1;background:#240b23}68%{opacity:1;background:#170a1b}100%{opacity:0;background:#090912}}
+#film-word[data-style="color"]{color:#fff8df;text-shadow:0 2px 0 #c92d53,0 0 13px #ff8d5a,0 5px 34px #210a24;letter-spacing:-.075em}
+#film-word[data-style="color"].play{animation:supernova-title .66s cubic-bezier(.12,.8,.18,1) both}
+@keyframes supernova-title{0%{opacity:0;transform:scale(.18);filter:blur(5px)}34%{opacity:1;transform:scale(1.075);filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+#film-word[data-style="color"].implode{animation:word-implode .92s cubic-bezier(.45,.01,.85,.5) both}
+@media(prefers-reduced-motion:reduce){#film-color.live,#film-color.live.collapse,#film-word[data-style="color"].play{animation:none!important}}
+</style></head>
 <body><canvas id="snow" aria-hidden="true"></canvas><header><button class="brand" id="home">SANDRA TRUJILLO</button><div class="tools"><button class="quiet" id="sound" aria-pressed="false" aria-label="Toggle sound">♪ Sound off</button></div></header><main>
 <section class="screen" id="start"><div class="cinema-stage"><img class="scene-art" src="create2027-scene.png" alt="A vintage television in a warmly lit room at Christmas" fetchpriority="high"><button id="play" class="tv-tap" aria-label="Tap the television to play What Will You Create in 2027"><span class="signal-play">TAP TO PLAY</span></button></div><div class="cinema-bottom"><div class="friend-banner" id="friendBanner" hidden></div><div class="friend-field"><input id="friendCode" aria-label="Friend challenge code or link" placeholder="Have a friend invite?"><button class="quiet" id="applyFriend">Join</button></div><p class="friend-status" id="friendStatus" role="status"></p><p class="cinema-caption">A CHRISTMAS WEEK GAME BY SANDRA TRUJILLO</p></div><div id="pixel" hidden></div><div class="startflash" id="startFlash" aria-hidden="true"></div></section>
 <section class="screen" id="boot" hidden aria-label="2027 opening"><div id="film-stage"><div id="film-color" aria-hidden="true"></div><h1 id="film-word" data-style="year">2027</h1><div id="film-progress"><div id="film-meta">LOADING YOUR FUTURE · 00%</div><div id="film-track" aria-hidden="true"><span id="film-fill"></span></div></div><button id="film-skip">Skip opening</button></div><div id="film-landing" hidden><h1>THE FUTURE<br>DOESN’T LOAD<br>ITSELF.</h1><button id="enter2027">LET’S PLAY ↗</button></div></section><section class="screen" id="reflection" hidden><p class="kicker">ONE LAST THING.</p><h2>Think of one thing you’re proud of from 2026.</h2><p class="reflect-intro">It doesn’t have to be big. It just has to be yours.</p><p class="reflect-intro">You don’t have to tell me.</p><button id="reflect-skip">I have something in mind ↗</button></section><section class="screen" id="affirmation" hidden><div class="burst-field" id="win-burst" aria-hidden="true"></div><h1>LOOK HOW<br>FAR YOU’VE<br>COME.</h1><p class="affirm-sub">You did that. Don’t forget to tell yourself.</p><button id="continue-win">UNLOCK MY 2027 ↗</button></section><section class="screen game" id="game" hidden><div class="game-top"><button id="back" class="quiet">Back</button><span class="hud" id="xp"></span><span id="step" class="step"></span></div><div class="progress" id="progress" aria-hidden="true"></div><div class="question-intro"><div class="question-icon" id="questionIcon"></div><div><p id="topic" class="kicker"></p><h2 id="question"></h2></div></div><p id="hint" class="hint"></p><div id="answers" class="answers"></div><p class="keyboard">Choose an answer, or press keys 1–4.</p></section>
@@ -416,7 +414,7 @@ function duoFor(a,b){return friendPairs[[a,b].sort().join('|')];}
 const $=id=>document.getElementById(id);let friendKey=friendFrom(new URLSearchParams(location.search).get('challenge'));
 function renderFriend(){const box=$('friendBanner');box.hidden=!friendKey;if(friendKey){box.replaceChildren(document.createTextNode('Friend challenge received: '+archetypes[friendKey].name+'. '));let btn=document.createElement('button');btn.textContent='Clear';btn.onclick=()=>{friendKey=null;$('friendCode').value='';renderFriend()};box.append(btn);}else box.replaceChildren();}
 function applyCode(){const k=friendFrom($('friendCode').value);if(!k){$('friendStatus').textContent='That code didn’t match. Try a CREATE-2027 code or the full invite link.';return;}friendKey=k;renderFriend();$('friendStatus').textContent='Challenge ready! Start the game.';}
-function challengeURL(k){return PUBLIC_URL+'?v=surreal-v5&challenge='+encodeURIComponent(k);}
+function challengeURL(k){return PUBLIC_URL+'?v=supernova-v6&challenge='+encodeURIComponent(k);}
 async function copyText(value,msg){try{await navigator.clipboard.writeText(value);$('feedback').textContent=msg;return;}catch(_){}const ta=document.createElement('textarea');ta.value=value;document.body.append(ta);ta.select();try{if(!document.execCommand('copy'))throw Error();$('feedback').textContent=msg;}catch(_){$('feedback').textContent='Copy the link below:';ta.remove();const output=document.createElement('textarea');output.value=value;output.readOnly=true;output.style.cssText='width:100%;min-height:65px;padding:8px';$('feedback').append(output);output.select();return;}ta.remove();}
 let stage='start',idx=0,picks=[],locked=false,timer=0,resultKey=null,sound=false,ctx=null;
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -424,7 +422,44 @@ function tone(notes=[440,554,659]){if(!sound)return;try{ctx||=new (window.AudioC
 function show(s){clearTimeout(timer);$('choice-flare').classList.remove('active');$('start').classList.remove('opening');$('play').disabled=false;$('play').querySelector('.signal-play').textContent='TAP TO PLAY';stage=s;locked=false;for(const k of ['start','boot','reflection','affirmation','game','reveal','finale','result'])$(k).hidden=k!==s;window.scrollTo(0,0);$(s).setAttribute('tabindex','-1');$(s).focus({preventScroll:true});}
 function filmWord(word,style,fast=false){const el=$('film-word');el.classList.remove('play','fast','implode');el.textContent=word;el.dataset.style=style;if(fast)el.classList.add('fast');void el.offsetWidth;el.classList.add('play')}
 function filmProgress(pct){$('film-meta').textContent=(pct===100?'READY':'LOADING YOUR FUTURE')+' · '+String(pct).padStart(2,'0')+'%';$('film-fill').style.width=pct+'%'}
-function filmColor(){const root=$('film-color');root.classList.remove('live','collapse');const w=root.clientWidth||innerWidth,h=root.clientHeight||innerHeight;const scale=Math.min(w,h);root.replaceChildren(...Array.from({length:12},(_,i)=>{const n=document.createElement('i');n.className='object';const a=i*Math.PI/6-Math.PI/2,r=.31+(i%3)*.035,x=Math.cos(a)*w*r,y=Math.sin(a)*h*r;n.style.setProperty('--x',x+'px');n.style.setProperty('--y',y+'px');n.style.setProperty('--mx',x*.8+'px');n.style.setProperty('--my',y*.8+'px');n.style.setProperty('--z',(i%3*50+30)+'px');n.style.setProperty('--r',(i%2?1:-1)*(16+i%5*7)+'deg');n.style.setProperty('--midspin',(i%2?1:-1)*(52+i%4*17)+'deg');n.style.setProperty('--size',Math.min(182,Math.max(86,scale*(.23+i%3*.045)))+'px');n.style.setProperty('--sx',(i%4*100/3)+'%');n.style.setProperty('--sy',(Math.floor(i/4)*50)+'%');n.style.setProperty('--d',(i%4*.055)+'s');return n}));void root.offsetWidth;root.classList.add('live');tone([392,523,659,784,1047])}
+function filmColor(){
+  const root=$('film-color');root.classList.remove('live','collapse');
+  const canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');root.replaceChildren(canvas);
+  const w=root.clientWidth||innerWidth,h=root.clientHeight||innerHeight,dpr=Math.min(devicePixelRatio||1,1.75),ctx=canvas.getContext('2d');
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  const cx=w/2,cy=h/2,reach=Math.hypot(w,h)*.56;
+  const palette=['255,76,142','255,116,35','255,188,88','255,54,104','255,223,150','255,153,184'];
+  const rand=(a,b)=>a+Math.random()*(b-a);
+  const p=Array.from({length:Math.min(420,Math.max(270,Math.round(w*h/2200)))},(_,i)=>({
+    a:rand(0,Math.PI*2),r:reach*rand(.16,1.12),d:rand(0,.23),size:rand(.7,3.1),tail:rand(5,52),c:palette[i%palette.length],bend:rand(-.16,.16),twinkle:rand(.3,1),seed:rand(0,6.28)
+  }));
+  const clouds=Array.from({length:28},(_,i)=>({a:i*2.39996,r:reach*rand(.18,.57),size:reach*rand(.12,.31),c:palette[i%4],d:rand(0,.13)}));
+  const start=performance.now();let collapsing=null;
+  function glow(x,y,r,c,alpha){if(r<=1||alpha<=.001)return;const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+c+','+alpha+')');g.addColorStop(.23,'rgba('+c+','+alpha*.6+')');g.addColorStop(1,'rgba('+c+',0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
+  function frame(now){
+    if(!canvas.isConnected||root.parentElement.hidden||stage!=='boot')return;
+    const t=(now-start)/1000;if(root.classList.contains('collapse')&&collapsing===null)collapsing=now;
+    const u=collapsing===null?0:Math.min(1,(now-collapsing)/920),pull=1-u*u*u,fade=1-Math.pow(u,3);
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='lighter';
+    const impact=Math.exp(-Math.max(0,t-.05)*6)*(1-u);
+    glow(cx,cy,Math.min(w,h)*(.17+t*.14)*pull,'255,93,71',.38*impact);
+    glow(cx,cy,Math.min(w,h)*.12*pull,'255,183,109',.57*impact);
+    // Layers of moving light form an expanding plume instead of hard shapes.
+    for(const k of clouds){let q=Math.max(0,t-k.d),e=1-Math.exp(-q*3.2),r=k.r*e*pull,x=cx+Math.cos(k.a)*r,y=cy+Math.sin(k.a)*r*.88;glow(x,y,k.size*(.22+e*.82)*pull,k.c,Math.max(0,.105*(1-Math.exp(-q*9))*Math.exp(-q*.43)*fade))}
+    // Two expanding pressure fronts and a hot core.
+    for(let n=0;n<2;n++){const q=t-n*.16;if(q<0||q>1.32||u>0)continue;const rr=reach*(1-Math.exp(-q*3.3));ctx.beginPath();ctx.arc(cx,cy,Math.max(1,rr),0,Math.PI*2);ctx.strokeStyle='rgba(255,'+(n?98:201)+','+(n?157:139)+','+(.72*Math.exp(-q*3.5))+')';ctx.lineWidth=Math.max(1,6*Math.exp(-q*2));ctx.shadowBlur=13;ctx.shadowColor='#ff693e';ctx.stroke();ctx.shadowBlur=0}
+    for(const k of p){const q=t-k.d;if(q<0)continue;const travel=1-Math.exp(-q*2.65),r=k.r*travel*pull,a=k.a+k.bend*(1-travel),x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;
+      const v=Math.exp(-q*2.1),tail=(k.tail*(.3+v*2.3)+u*38)*Math.min(1,q*13)*pull,tx=x-Math.cos(a)*tail,ty=y-Math.sin(a)*tail;
+      const brightness=Math.min(1,(.32+.68*v)*k.twinkle*(.88+.12*Math.sin(q*8+k.seed)))*fade;
+      if(brightness<.02)continue;
+      const line=ctx.createLinearGradient(tx,ty,x,y);line.addColorStop(0,'rgba('+k.c+',0)');line.addColorStop(1,'rgba('+k.c+','+brightness+')');ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(x,y);ctx.strokeStyle=line;ctx.lineWidth=k.size*(.5+v*.9)*pull;ctx.lineCap='round';ctx.stroke();
+      if(k.size>2.2){glow(x,y,k.size*3.8*pull,k.c,brightness*.35);ctx.beginPath();ctx.arc(x,y,k.size*.5*pull,0,Math.PI*2);ctx.fillStyle='rgba(255,236,197,'+brightness+')';ctx.fill()}
+    }
+    if(u>0){glow(cx,cy,Math.max(1,90*(1-u)),'255,107,96',.55*Math.sin(Math.PI*u));}
+    ctx.globalCompositeOperation='source-over';if(u<1)requestAnimationFrame(frame);
+  }
+  void root.offsetWidth;root.classList.add('live');requestAnimationFrame(frame);tone([392,523,659,784,1047])}
+
 function filmImplode(){const root=$('film-color'),word=$('film-word');root.classList.add('collapse');word.classList.add('implode');tone([784,523,330,165])}
 function filmLanding(){clearTimeout(timer);$('film-stage').hidden=true;$('film-landing').hidden=false;$('enter2027').focus({preventScroll:true})}
 function opening(){
@@ -450,7 +485,7 @@ function opening(){
     [380,()=>filmWord('YOU.','wide',true)],
     [360,()=>filmWord('YOU.','mono',true)],
     [480,()=>{filmColor();filmWord('CREATE IT.','color')}],
-    [2180,filmImplode],
+    [2450,filmImplode],
     [1050,filmLanding]
   ];
   let i=0;
