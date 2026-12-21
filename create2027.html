@@ -313,10 +313,26 @@ body:has(#film-landing:not([hidden])):has(#boot:not([hidden])) footer,body:has(#
 @media(max-width:690px){#boot,#film-landing{min-height:73svh}#film-landing h1{font-size:clamp(54px,14vw,101px)}#film-meta{font-size:9px;bottom:16%}#film-skip{bottom:4px}}
 @media(prefers-reduced-motion:reduce){#film-word.play,#film-color.live,#film-color.live .paper,#film-landing h1{animation:none!important}}
 
+
+/* A deliberate false load: progress builds without restarting the title. */
+#film-word{max-width:96%;overflow-wrap:normal}
+#film-word[data-style="glitch"]{font-size:clamp(38px,9.5vw,125px);letter-spacing:-.065em}
+#film-word[data-style="quiet"]{font-size:clamp(28px,6vw,68px);line-height:1.12;max-width:min(88%,780px)}
+#film-word[data-style="color"]{font-size:clamp(40px,10vw,142px);line-height:.92}
+#film-progress{position:absolute;z-index:6;bottom:12%;left:50%;transform:translateX(-50%);width:min(290px,72%);text-align:center}
+#film-progress[hidden]{display:none!important}
+#film-meta{position:static;transform:none;white-space:nowrap;margin:0 0 13px;font:500 11px ui-monospace,monospace;letter-spacing:.17em}
+#film-track{height:3px;background:#b0d7ff22;overflow:hidden;border-radius:2px}
+#film-fill{display:block;height:100%;width:0;background:#b9ddfa;box-shadow:0 0 12px #b9ddfa;transition:width .23s linear}
+#film-stage.interrupt #film-word{opacity:0!important}
+#film-word[data-style="wide"].fast,#film-word[data-style="mono"].fast,#film-word[data-style="serif"].fast{animation-duration:.26s}
+@media(max-width:690px){#film-progress{bottom:16%}#film-meta{font-size:9px;letter-spacing:.11em}}
+@media(prefers-reduced-motion:reduce){#film-fill{transition:none}}
+
 </style></head>
 <body><canvas id="snow" aria-hidden="true"></canvas><header><button class="brand" id="home">SANDRA TRUJILLO</button><div class="tools"><button class="quiet" id="sound" aria-pressed="false" aria-label="Toggle sound">♪ Sound off</button></div></header><main>
 <section class="screen" id="start"><div class="cinema-stage"><img class="scene-art" src="create2027-scene.png" alt="A vintage television in a warmly lit room at Christmas" fetchpriority="high"><button id="play" class="tv-tap" aria-label="Tap the television to play What Will You Create in 2027"><span class="signal-play">TAP TO PLAY</span></button></div><div class="cinema-bottom"><div class="friend-banner" id="friendBanner" hidden></div><div class="friend-field"><input id="friendCode" aria-label="Friend challenge code or link" placeholder="Have a friend invite?"><button class="quiet" id="applyFriend">Join</button></div><p class="friend-status" id="friendStatus" role="status"></p><p class="cinema-caption">A CHRISTMAS WEEK GAME BY SANDRA TRUJILLO</p></div><div id="pixel" hidden></div><div class="startflash" id="startFlash" aria-hidden="true"></div></section>
-<section class="screen" id="boot" hidden aria-label="2027 opening"><div id="film-stage"><div id="film-color" aria-hidden="true"></div><h1 id="film-word" data-style="year">2027</h1><div id="film-meta">LOADING… 00%</div><button id="film-skip">Skip opening</button></div><div id="film-landing" hidden><h1>THE FUTURE<br>DOESN’T LOAD<br>ITSELF.</h1><button id="enter2027">LET’S PLAY ↗</button></div></section><section class="screen" id="reflection" hidden><p class="kicker">ONE LAST THING.</p><h2>Think of one thing you’re proud of from 2026.</h2><p class="reflect-intro">It doesn’t have to be big. It just has to be yours.</p><p class="reflect-intro">You don’t have to tell me.</p><button id="reflect-skip">I have something in mind ↗</button></section><section class="screen" id="affirmation" hidden><div class="burst-field" id="win-burst" aria-hidden="true"></div><h1>YOU<br>DID THAT.</h1><p class="affirm-sub">Don’t forget to tell yourself.</p><button id="continue-win">UNLOCK MY 2027 ↗</button></section><section class="screen game" id="game" hidden><div class="game-top"><button id="back" class="quiet">Back</button><span class="hud" id="xp"></span><span id="step" class="step"></span></div><div class="progress" id="progress" aria-hidden="true"></div><div class="question-intro"><div class="question-icon" id="questionIcon"></div><div><p id="topic" class="kicker"></p><h2 id="question"></h2></div></div><p id="hint" class="hint"></p><div id="answers" class="answers"></div><p class="keyboard">Choose an answer, or press keys 1–4.</p></section>
+<section class="screen" id="boot" hidden aria-label="2027 opening"><div id="film-stage"><div id="film-color" aria-hidden="true"></div><h1 id="film-word" data-style="year">2027</h1><div id="film-progress"><div id="film-meta">LOADING YOUR FUTURE · 00%</div><div id="film-track" aria-hidden="true"><span id="film-fill"></span></div></div><button id="film-skip">Skip opening</button></div><div id="film-landing" hidden><h1>NOW.<br>WHAT WILL<br>YOU CREATE?</h1><button id="enter2027">LET’S PLAY ↗</button></div></section><section class="screen" id="reflection" hidden><p class="kicker">ONE LAST THING.</p><h2>Think of one thing you’re proud of from 2026.</h2><p class="reflect-intro">It doesn’t have to be big. It just has to be yours.</p><p class="reflect-intro">You don’t have to tell me.</p><button id="reflect-skip">I have something in mind ↗</button></section><section class="screen" id="affirmation" hidden><div class="burst-field" id="win-burst" aria-hidden="true"></div><h1>YOU<br>DID THAT.</h1><p class="affirm-sub">Don’t forget to tell yourself.</p><button id="continue-win">UNLOCK MY 2027 ↗</button></section><section class="screen game" id="game" hidden><div class="game-top"><button id="back" class="quiet">Back</button><span class="hud" id="xp"></span><span id="step" class="step"></span></div><div class="progress" id="progress" aria-hidden="true"></div><div class="question-intro"><div class="question-icon" id="questionIcon"></div><div><p id="topic" class="kicker"></p><h2 id="question"></h2></div></div><p id="hint" class="hint"></p><div id="answers" class="answers"></div><p class="keyboard">Choose an answer, or press keys 1–4.</p></section>
 <section class="screen reveal" id="reveal" hidden><div class="orb" aria-hidden="true"><span>2027</span></div><p class="kicker">Your next chapter</p><h2>One last surprise…</h2><p class="intro"></p></section>
 <section class="screen" id="finale" hidden><div class="burst-field" id="result-burst" aria-hidden="true"></div><p class="finale-label">YOUR 2027 CREATIVE IDENTITY</p><div class="finale-icon" id="finale-icon" aria-hidden="true"></div><h1 id="finale-name"></h1><p class="affirm-sub" id="finale-tag"></p><button id="finish-reveal">UNLOCK YOUR CARD ↗</button></section><section class="screen result" id="result" hidden><p class="kicker">Character unlocked</p><h2 id="resultTitle"></h2><p class="subtitle" id="tagline"></p><div class="result-grid"><div id="card" class="card"><div class="card-top"><span>CREATE / 2027</span><span>✷</span></div><div><div class="card-symbol" id="symbol"></div><p class="archetype" id="cardTitle"></p><p class="card-line" id="cardLine"></p></div><div class="card-foot">What will you create in 2027?<br>A creative experiment by Sandra Trujillo</div></div><div class="result-info"><h3 id="resultHeadline"></h3><p class="description" id="description"></p><div class="challenge"><b>Your first move in January</b><p id="challenge"></p></div><div class="actions"><button id="download" class="primary">Save result card</button><button id="copy" class="quiet">Copy LinkedIn caption</button><button id="share" class="quiet" hidden>Share card</button></div><div class="friend-panel" id="friendResult"><h3 id="friendHeading">Challenge a friend</h3><div id="match" hidden><div class="match"><span>You<b id="myType"></b></span><strong>+</strong><span>Friend<b id="theirType"></b></span></div><p id="duo"></p></div><p id="friendPrompt">Send your result to someone you’d love to create with. They can play and compare without creating an account.</p><button class="quiet" id="challengeLink">Copy friend challenge link</button><code id="resultCode"></code></div><p class="connect-note">One more thing: tell a friend something you’re proud of them for. Then ask them to say one good thing about themselves.</p><p class="feedback" id="feedback" role="status" aria-live="polite"></p><button class="quiet restart" id="restart">Play again</button></div></div></section>
 </main><footer><span>Made by Sandra Trujillo · Christmas week 2026</span><span>A mind for complexity. An eye for possibility.</span></footer><div class="confetti" id="confetti" aria-hidden="true"></div><canvas id="glass-break" aria-hidden="true"></canvas><div id="choice-flare" aria-hidden="true"><strong class="flare-word"></strong><div id="flare-particles"></div></div>
@@ -361,22 +377,42 @@ let stage='start',idx=0,picks=[],locked=false,timer=0,resultKey=null,sound=false
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function tone(notes=[440,554,659]){if(!sound)return;try{ctx||=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();notes.forEach((f,i)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.06;o.type='sine';o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.035,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.start(t);o.stop(t+.24)})}catch(_){}}
 function show(s){clearTimeout(timer);$('choice-flare').classList.remove('active');$('start').classList.remove('opening');$('play').disabled=false;$('play').querySelector('.signal-play').textContent='TAP TO PLAY';stage=s;locked=false;for(const k of ['start','boot','reflection','affirmation','game','reveal','finale','result'])$(k).hidden=k!==s;window.scrollTo(0,0);$(s).setAttribute('tabindex','-1');$(s).focus({preventScroll:true});}
-function filmWord(word,style,meta=''){const el=$('film-word');el.classList.remove('play');el.textContent=word;el.dataset.style=style;$('film-meta').textContent=meta;void el.offsetWidth;el.classList.add('play')}
+function filmWord(word,style,fast=false){const el=$('film-word');el.classList.remove('play','fast');el.textContent=word;el.dataset.style=style;if(fast)el.classList.add('fast');void el.offsetWidth;el.classList.add('play')}
+function filmProgress(pct){$('film-meta').textContent=(pct===100?'READY':'LOADING YOUR FUTURE')+' · '+String(pct).padStart(2,'0')+'%';$('film-fill').style.width=pct+'%'}
 function filmColor(){const root=$('film-color'),shapes=['✷','✿','✴','✧','◒','✹','♡','✦','●','✸','◈','❋'],colors=['#f7c248','#f289b8','#8dcaff','#ff8863','#eee4b4','#c4a2ed','#55d4bc','#f7e2f2'];root.classList.remove('live');root.replaceChildren(...Array.from({length:67},(_,i)=>{const n=document.createElement('i');n.className='paper';n.textContent=shapes[i%shapes.length];const a=i*2.39996,r=.1+(i%13)*.045,span=Math.max(innerWidth,innerHeight);n.style.setProperty('--x',Math.cos(a)*span*r+'px');n.style.setProperty('--y',Math.sin(a)*span*r+'px');n.style.setProperty('--r',(i*77%360-180)+'deg');n.style.setProperty('--size',(32+i*29%145)+'px');n.style.setProperty('--c',colors[i%colors.length]);n.style.setProperty('--d',(i%7*.035)+'s');return n}));void root.offsetWidth;root.classList.add('live');tone([392,523,659,784,1047])}
 function filmLanding(){clearTimeout(timer);$('film-stage').hidden=true;$('film-landing').hidden=false;$('enter2027').focus({preventScroll:true})}
-function opening(){show('boot');$('film-stage').hidden=false;$('film-landing').hidden=true;$('film-color').classList.remove('live');$('film-color').replaceChildren();if(reduce){filmLanding();return;}filmWord('2027','year','LOADING… 01%');const shots=[
-[1150,'2027','year','LOADING… 82%'],
-[1100,'You thought.','glitch',''],
-[1150,'Another year.','quiet',''],
-[950,'Another list.','quiet',''],
-[1000,'But look at','quiet',''],
-[700,'YOU.','serif',''],
-[560,'YOU.','wide',''],
-[570,'YOU.','mono',''],
-[700,'LOOK HOW FAR','color',''],
-[1450,'YOU’VE COME.','color',''],
-[1400,null,null,null]
-];let i=0;function advance(){if(stage!=='boot')return;const [delay,word,style,meta]=shots[i++];if(word===null){filmLanding();return}if(word==='LOOK HOW FAR')filmColor();filmWord(word,style,meta);timer=setTimeout(advance,delay)}timer=setTimeout(advance,1050)}
+function opening(){
+  show('boot');
+  const film=$('film-stage'),progress=$('film-progress');
+  film.hidden=false;film.classList.remove('interrupt');$('film-landing').hidden=true;
+  $('film-color').classList.remove('live');$('film-color').replaceChildren();
+  progress.hidden=false;filmProgress(0);
+  if(reduce){filmLanding();return;}
+  filmWord('2027','year');
+  // Build a believable loading sequence, then deliberately break its promise.
+  const shots=[
+    [260,()=>filmProgress(18)],
+    [310,()=>filmProgress(46)],
+    [310,()=>filmProgress(79)],
+    [260,()=>filmProgress(96)],
+    [440,()=>{filmProgress(100);tone([392,523])}],
+    [650,()=>{progress.hidden=true;film.classList.add('interrupt');tone([165,110])}],
+    [210,()=>{film.classList.remove('interrupt');filmWord('You thought…','glitch')}],
+    [1350,()=>filmWord('we’d just skip straight to 2027?','quiet')],
+    [1820,()=>filmWord('Not yet.','quiet')],
+    [1050,()=>filmWord('Before the next big thing…','quiet')],
+    [1650,()=>filmWord('LOOK AT','mono')],
+    [820,()=>filmWord('YOU.','serif',true)],
+    [380,()=>filmWord('YOU.','wide',true)],
+    [360,()=>filmWord('YOU.','mono',true)],
+    [420,()=>filmWord('LOOK HOW FAR','wide')],
+    [1150,()=>{filmColor();filmWord('YOU’VE COME.','color')}],
+    [2650,filmLanding]
+  ];
+  let i=0;
+  function advance(){if(stage!=='boot'||film.hidden||i>=shots.length)return;const [delay,action]=shots[i++];timer=setTimeout(()=>{if(stage!=='boot'||film.hidden)return;action();advance()},delay)}
+  advance();
+}
 $('film-skip').onclick=()=>{if(stage==='boot')filmLanding()};$('enter2027').onclick=()=>{if(stage==='boot')start()};
 function reflect(){show('reflection')}
 function burst(id){if(reduce)return;const root=$(id);root.classList.remove('live');const glyphs=['✶','✷','✦','✺','✹','✸','♡','✧'],colors=['#ffe9ae','#fa6544','#f75ab5','#a654e9','#ffefe7','#5ed5ee','#ea447e','#1c1831'];root.replaceChildren(...Array.from({length:44},(_,i)=>{let e=document.createElement('i');e.className='burst-star';e.textContent=glyphs[i%glyphs.length];let a=i*2.39996,r=.21+(i%9)*.04,span=Math.max(innerWidth,innerHeight);e.style.setProperty('--dx',Math.cos(a)*span*r+'px');e.style.setProperty('--dy',Math.sin(a)*span*r+'px');e.style.setProperty('--font',(25+(i*29)%86)+'px');e.style.setProperty('--clr',colors[i%colors.length]);e.style.setProperty('--delay',(i%5*.045)+'s');e.style.setProperty('--rot',(i%11*29-120)+'deg');return e}));void root.offsetWidth;root.classList.add('live')}
