@@ -332,6 +332,27 @@ body:has(#film-landing:not([hidden])):has(#boot:not([hidden])) footer,body:has(#
 
 #affirmation h1{font-size:clamp(43px,9vw,126px);line-height:.9;letter-spacing:-.075em;max-width:100%;text-wrap:balance}
 @media(max-width:690px){#affirmation h1{font-size:clamp(43px,11vw,77px)}}
+
+/* A cosmic burst, then a clean gravitational collapse into the title. */
+#film-color{background:#0a1020;isolation:isolate}
+#film-color.live{animation:film-spectrum-v4 1.85s cubic-bezier(.15,.7,.25,1) forwards}
+@keyframes film-spectrum-v4{0%{opacity:0;background:#071018}18%{opacity:1;background:#173961}53%{opacity:1;background:#553761}100%{opacity:1;background:#18365d}}
+#film-color:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#ffce8128 0%,transparent 45%),radial-gradient(ellipse at 17% 75%,#20d6cb37,transparent 51%),radial-gradient(ellipse at 87% 16%,#a2b8ff46,transparent 45%);pointer-events:none;z-index:-1}
+#film-color:after{content:'';position:absolute;top:50%;left:50%;width:35vmin;height:35vmin;border:1px solid #f3d6a8b0;border-radius:50%;opacity:0;pointer-events:none}
+#film-color.live:after{animation:shock-ring 1.8s cubic-bezier(.13,.64,.27,1) both}
+@keyframes shock-ring{0%{transform:translate(-50%,-50%) scale(.02);opacity:0}15%{opacity:.9}100%{transform:translate(-50%,-50%) scale(5.2);opacity:0}}
+#film-color .paper{font-family:system-ui,Georgia,serif;font-weight:700;font-style:normal;filter:none;text-shadow:0 0 13px #ffffff26;will-change:transform,opacity}
+#film-color .paper.ray{width:var(--size);height:3px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--c));box-shadow:0 0 8px var(--c)}
+#film-color.live .paper{animation-duration:1.68s}
+#film-color.live.collapse{animation:field-collapse .92s cubic-bezier(.42,0,.75,1) both}
+@keyframes field-collapse{0%{opacity:1;background:#18365d}62%{opacity:.94;background:#0c1b2b}100%{opacity:0;background:#07090d}}
+#film-color.live.collapse .paper{animation:paper-implode .86s cubic-bezier(.45,.01,.88,.48) both;animation-delay:0s}
+@keyframes paper-implode{0%{opacity:1;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(1.1)}17%{opacity:1;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(1.16)}76%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(540deg) scale(.015)}}
+#film-color.live.collapse:after{animation:none}
+#film-word[data-style="color"].implode{animation:word-implode .92s cubic-bezier(.45,.01,.85,.5) both;transform-origin:center center}
+@keyframes word-implode{0%{transform:scale(1);opacity:1}18%{transform:scale(1.05);opacity:1}76%{opacity:1}100%{transform:scale(.015);opacity:0}}
+@media(prefers-reduced-motion:reduce){#film-color.live.collapse,#film-color.live.collapse .paper,#film-word[data-style="color"].implode{animation:none!important}}
+
 </style></head>
 <body><canvas id="snow" aria-hidden="true"></canvas><header><button class="brand" id="home">SANDRA TRUJILLO</button><div class="tools"><button class="quiet" id="sound" aria-pressed="false" aria-label="Toggle sound">♪ Sound off</button></div></header><main>
 <section class="screen" id="start"><div class="cinema-stage"><img class="scene-art" src="create2027-scene.png" alt="A vintage television in a warmly lit room at Christmas" fetchpriority="high"><button id="play" class="tv-tap" aria-label="Tap the television to play What Will You Create in 2027"><span class="signal-play">TAP TO PLAY</span></button></div><div class="cinema-bottom"><div class="friend-banner" id="friendBanner" hidden></div><div class="friend-field"><input id="friendCode" aria-label="Friend challenge code or link" placeholder="Have a friend invite?"><button class="quiet" id="applyFriend">Join</button></div><p class="friend-status" id="friendStatus" role="status"></p><p class="cinema-caption">A CHRISTMAS WEEK GAME BY SANDRA TRUJILLO</p></div><div id="pixel" hidden></div><div class="startflash" id="startFlash" aria-hidden="true"></div></section>
@@ -374,21 +395,22 @@ function duoFor(a,b){return friendPairs[[a,b].sort().join('|')];}
 const $=id=>document.getElementById(id);let friendKey=friendFrom(new URLSearchParams(location.search).get('challenge'));
 function renderFriend(){const box=$('friendBanner');box.hidden=!friendKey;if(friendKey){box.replaceChildren(document.createTextNode('Friend challenge received: '+archetypes[friendKey].name+'. '));let btn=document.createElement('button');btn.textContent='Clear';btn.onclick=()=>{friendKey=null;$('friendCode').value='';renderFriend()};box.append(btn);}else box.replaceChildren();}
 function applyCode(){const k=friendFrom($('friendCode').value);if(!k){$('friendStatus').textContent='That code didn’t match. Try a CREATE-2027 code or the full invite link.';return;}friendKey=k;renderFriend();$('friendStatus').textContent='Challenge ready! Start the game.';}
-function challengeURL(k){return PUBLIC_URL+'?v=future-v3&challenge='+encodeURIComponent(k);}
+function challengeURL(k){return PUBLIC_URL+'?v=cosmic-v4&challenge='+encodeURIComponent(k);}
 async function copyText(value,msg){try{await navigator.clipboard.writeText(value);$('feedback').textContent=msg;return;}catch(_){}const ta=document.createElement('textarea');ta.value=value;document.body.append(ta);ta.select();try{if(!document.execCommand('copy'))throw Error();$('feedback').textContent=msg;}catch(_){$('feedback').textContent='Copy the link below:';ta.remove();const output=document.createElement('textarea');output.value=value;output.readOnly=true;output.style.cssText='width:100%;min-height:65px;padding:8px';$('feedback').append(output);output.select();return;}ta.remove();}
 let stage='start',idx=0,picks=[],locked=false,timer=0,resultKey=null,sound=false,ctx=null;
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function tone(notes=[440,554,659]){if(!sound)return;try{ctx||=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();notes.forEach((f,i)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.06;o.type='sine';o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.035,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.start(t);o.stop(t+.24)})}catch(_){}}
 function show(s){clearTimeout(timer);$('choice-flare').classList.remove('active');$('start').classList.remove('opening');$('play').disabled=false;$('play').querySelector('.signal-play').textContent='TAP TO PLAY';stage=s;locked=false;for(const k of ['start','boot','reflection','affirmation','game','reveal','finale','result'])$(k).hidden=k!==s;window.scrollTo(0,0);$(s).setAttribute('tabindex','-1');$(s).focus({preventScroll:true});}
-function filmWord(word,style,fast=false){const el=$('film-word');el.classList.remove('play','fast');el.textContent=word;el.dataset.style=style;if(fast)el.classList.add('fast');void el.offsetWidth;el.classList.add('play')}
+function filmWord(word,style,fast=false){const el=$('film-word');el.classList.remove('play','fast','implode');el.textContent=word;el.dataset.style=style;if(fast)el.classList.add('fast');void el.offsetWidth;el.classList.add('play')}
 function filmProgress(pct){$('film-meta').textContent=(pct===100?'READY':'LOADING YOUR FUTURE')+' · '+String(pct).padStart(2,'0')+'%';$('film-fill').style.width=pct+'%'}
-function filmColor(){const root=$('film-color'),shapes=['✷','✿','✴','✧','◒','✹','♡','✦','●','✸','◈','❋'],colors=['#f7c248','#f289b8','#8dcaff','#ff8863','#eee4b4','#c4a2ed','#55d4bc','#f7e2f2'];root.classList.remove('live');root.replaceChildren(...Array.from({length:67},(_,i)=>{const n=document.createElement('i');n.className='paper';n.textContent=shapes[i%shapes.length];const a=i*2.39996,r=.1+(i%13)*.045,span=Math.max(innerWidth,innerHeight);n.style.setProperty('--x',Math.cos(a)*span*r+'px');n.style.setProperty('--y',Math.sin(a)*span*r+'px');n.style.setProperty('--r',(i*77%360-180)+'deg');n.style.setProperty('--size',(32+i*29%145)+'px');n.style.setProperty('--c',colors[i%colors.length]);n.style.setProperty('--d',(i%7*.035)+'s');return n}));void root.offsetWidth;root.classList.add('live');tone([392,523,659,784,1047])}
+function filmColor(){const root=$('film-color'),shapes=['✦','✷','◆','○','△','◈','✶','◇','◉','■','⬡','✧'],colors=['#f3ba50','#5de3d4','#9dc9ff','#ff8a55','#f4e7ca','#b4a4ef','#57a8fa','#e4efff'];root.classList.remove('live','collapse');const w=root.clientWidth||innerWidth,h=root.clientHeight||innerHeight;root.replaceChildren(...Array.from({length:65},(_,i)=>{const n=document.createElement('i');n.className=i%7===0?'paper ray':'paper';n.textContent=i%7===0?'':shapes[i%shapes.length];const a=i*2.39996,r=.19+(i%13)*.039;n.style.setProperty('--x',Math.cos(a)*w*r+'px');n.style.setProperty('--y',Math.sin(a)*h*r+'px');n.style.setProperty('--r',(i*77%360-180)+'deg');n.style.setProperty('--size',(i%7===0?45+i*29%100:20+i*29%92)+'px');n.style.setProperty('--c',colors[i%colors.length]);n.style.setProperty('--d',(i%7*.028)+'s');return n}));void root.offsetWidth;root.classList.add('live');tone([392,523,659,784,1047])}
+function filmImplode(){const root=$('film-color'),word=$('film-word');root.classList.add('collapse');word.classList.add('implode');tone([784,523,330,165])}
 function filmLanding(){clearTimeout(timer);$('film-stage').hidden=true;$('film-landing').hidden=false;$('enter2027').focus({preventScroll:true})}
 function opening(){
   show('boot');
   const film=$('film-stage'),progress=$('film-progress');
   film.hidden=false;film.classList.remove('interrupt');$('film-landing').hidden=true;
-  $('film-color').classList.remove('live');$('film-color').replaceChildren();
+  $('film-color').classList.remove('live','collapse');$('film-color').replaceChildren();
   progress.hidden=false;filmProgress(0);
   if(reduce){filmLanding();return;}
   filmWord('2027','year');
@@ -407,7 +429,8 @@ function opening(){
     [380,()=>filmWord('YOU.','wide',true)],
     [360,()=>filmWord('YOU.','mono',true)],
     [480,()=>{filmColor();filmWord('CREATE IT.','color')}],
-    [2650,filmLanding]
+    [2180,filmImplode],
+    [1050,filmLanding]
   ];
   let i=0;
   function advance(){if(stage!=='boot'||film.hidden||i>=shots.length)return;const [delay,action]=shots[i++];timer=setTimeout(()=>{if(stage!=='boot'||film.hidden)return;action();advance()},delay)}
